@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayılar ve Nicelikler - Matematik Keşif Oyunu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ana Oyun Konteyneri -->
+    <div id="gameContainer" class="game-container">
+        <!-- Başlık ve İlerleme Çubuğu -->
+        <header class="game-header">
+            <h1>Sayılar ve Nicelikler Keşfi</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+                <span class="progress-text" id="progressText">Level 1/4</span>
+            </div>
+            <div class="score-board">
+                <span>Puan: <span id="totalScore">0</span></span>
+                <span>Süre: <span id="timer">00:00</span></span>
+            </div>
+        </header>
+
+        <!-- Giriş Ekranı -->
+        <div id="introScreen" class="screen active">
+            <div class="intro-content">
+                <h2>Matematik Keşif Yolculuğuna Hoş Geldin!</h2>
+                <p>Bu oyunda sayıların büyülü dünyasını keşfedecek, üslü ifadelerden gerçek sayılara kadar heyecan verici bir yolculuğa çıkacaksın.</p>
+                <div class="level-preview">
+                    <h3>Keşfedeceğin Konular:</h3>
+                    <div class="level-cards">
+                        <div class="level-card">
+                            <h4>Level 1: Üslü İfadeler</h4>
+                            <p>Sayıların gücünü keşfet!</p>
+                        </div>
+                        <div class="level-card">
+                            <h4>Level 2: Kareköklü İfadeler</h4>
+                            <p>Köklerin sırrını çöz!</p>
+                        </div>
+                        <div class="level-card">
+                            <h4>Level 3: Rasyonel-İrrasyonel</h4>
+                            <p>Sayıların kimliğini keşfet!</p>
+                        </div>
+                        <div class="level-card">
+                            <h4>Level 4: Gerçek Sayılar</h4>
+                            <p>Sayı doğrusunun efendisi ol!</p>
+                        </div>
+                    </div>
+                </div>
+                <button id="startGame" class="btn-primary">Keşfe Başla!</button>
+            </div>
+        </div>
+
+        <!-- Oyun Ekranı -->
+        <div id="gameScreen" class="screen">
+            <!-- Level Başlığı -->
+            <div class="level-header">
+                <h2 id="levelTitle">Level 1: Üslü İfadeler</h2>
+                <div class="level-info">
+                    <span>Görev: <span id="taskCounter">1/6</span></span>
+                    <span>Zorluk: <span id="difficultyLevel">Kolay</span></span>
+                </div>
+            </div>
+
+            <!-- Görev Alanı -->
+            <div class="task-area">
+                <div class="task-content">
+                    <div class="task-question">
+                        <h3 id="taskTitle">Görev Yükleniyor...</h3>
+                        <p id="taskPrompt">Görev açıklaması buraya gelecek.</p>
+                    </div>
+
+                    <!-- Görsel Alan -->
+                    <div id="visualArea" class="visual-area">
+                        <!-- Dinamik görsel içerik buraya gelecek -->
+                    </div>
+
+                    <!-- Etkileşim Alanı -->
+                    <div id="interactionArea" class="interaction-area">
+                        <!-- Çoktan seçmeli, sürükle-bırak vb. buraya gelecek -->
+                    </div>
+
+                    <!-- Süreç Değerlendirme Alanları -->
+                    <div class="process-area">
+                        <h4>Düşünce Sürecin</h4>
+                        <div class="process-inputs">
+                            <div class="process-input">
+                                <label for="varsayim">Varsayımım:</label>
+                                <textarea id="varsayim" placeholder="Bu durumla ilgili ne düşünüyorsun?"></textarea>
+                            </div>
+                            <div class="process-input">
+                                <label for="genelleme">Genelleme/Kanıtım:</label>
+                                <textarea id="genelleme" placeholder="Nasıl bir kural ya da örüntü görüyorsun?"></textarea>
+                            </div>
+                            <div class="process-input">
+                                <label for="yorum">Yorumum:</label>
+                                <textarea id="yorum" placeholder="Bu sonuç gerçek hayatta ne anlama gelir?"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- İpucu Paneli -->
+                <div id="hintPanel" class="hint-panel">
+                    <h4>İpuçları</h4>
+                    <div id="hintContent">
+                        <button class="hint-btn" data-level="1">Bağlam Hatırlatma</button>
+                        <button class="hint-btn" data-level="2">Görsel Yardım</button>
+                        <button class="hint-btn" data-level="3">Çözüm Yolu</button>
+                    </div>
+                    <div id="hintText"></div>
+                </div>
+            </div>
+
+            <!-- Kontrol Butonları -->
+            <div class="controls">
+                <button id="checkAnswer" class="btn-primary">Cevabı Kontrol Et</button>
+                <button id="nextTask" class="btn-secondary" style="display: none;">Sonraki Görev</button>
+                <button id="showHint" class="btn-hint">İpucu</button>
+            </div>
+
+            <!-- Geri Bildirim Alanı -->
+            <div id="feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Level Tamamlama Ekranı -->
+        <div id="levelCompleteScreen" class="screen">
+            <div class="completion-content">
+                <h2>Level Tamamlandı! 🎉</h2>
+                <div id="levelResults" class="level-results">
+                    <!-- Sonuçlar buraya gelecek -->
+                </div>
+                
+                <!-- Öz Değerlendirme -->
+                <div class="self-evaluation">
+                    <h3>Öz Değerlendirme</h3>
+                    <div class="evaluation-questions">
+                        <div class="eval-question">
+                            <label>Bu levelde en güçlü yönüm:</label>
+                            <div class="likert-scale">
+                                <input type="radio" name="strength" value="1" id="s1"><label for="s1">Zayıf</label>
+                                <input type="radio" name="strength" value="2" id="s2"><label for="s2">Orta</label>
+                                <input type="radio" name="strength" value="3" id="s3"><label for="s3">İyi</label>
+                                <input type="radio" name="strength" value="4" id="s4"><label for="s4">Çok İyi</label>
+                                <input type="radio" name="strength" value="5" id="s5"><label for="s5">Mükemmel</label>
+                            </div>
+                        </div>
+                        <div class="eval-question">
+                            <label>Bir dahaki sefere daha iyi yapmak için:</label>
+                            <textarea id="improvement" placeholder="Hangi konularda daha fazla çalışman gerekiyor?"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="nextLevel" class="btn-primary">Sonraki Level</button>
+            </div>
+        </div>
+
+        <!-- Final Ekranı -->
+        <div id="finalScreen" class="screen">
+            <div class="final-content">
+                <h2>Tebrikler! Tüm Levelleri Tamamladın! 🏆</h2>
+                <div id="finalResults" class="final-results">
+                    <!-- Final sonuçları buraya gelecek -->
+                </div>
+                
+                <!-- Rozetler -->
+                <div class="badges">
+                    <h3>Kazandığın Rozetler</h3>
+                    <div id="badgeList" class="badge-list">
+                        <!-- Rozetler buraya gelecek -->
+                    </div>
+                </div>
+
+                <!-- Öğretmen Raporu -->
+                <div class="teacher-report">
+                    <h3>Öğretmen Raporu</h3>
+                    <button id="generateReport" class="btn-secondary">Rapor Oluştur</button>
+                    <div id="reportContent" style="display: none;"></div>
+                </div>
+
+                <button id="restartGame" class="btn-primary">Yeniden Oyna</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sayı Doğrusu Komponenti (yeniden kullanılabilir) -->
+    <template id="numberLineTemplate">
+        <div class="number-line-container">
+            <svg class="number-line" width="600" height="100">
+                <line x1="50" y1="50" x2="550" y2="50" stroke="#333" stroke-width="2"/>
+                <!-- Sayı işaretleri dinamik olarak eklenecek -->
+            </svg>
+            <div class="number-line-controls">
+                <input type="range" class="number-slider" min="0" max="100" value="50">
+                <span class="current-value">0</span>
+            </div>
+        </div>
+    </template>
+
+    <!-- Alan Modeli Komponenti -->
+    <template id="areaModelTemplate">
+        <div class="area-model-container">
+            <svg class="area-model" width="300" height="300">
+                <!-- Dinamik kare alanlar buraya gelecek -->
+            </svg>
+            <div class="area-info">
+                <p>Alan: <span class="area-value">?</span></p>
+                <p>Kenar: <span class="side-value">?</span></p>
+            </div>
+        </div>
+    </template>
+
+    <script src="game.js"></script>
+</body>
+</html>
